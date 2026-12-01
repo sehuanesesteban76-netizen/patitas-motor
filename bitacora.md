@@ -1,4 +1,4 @@
-Bitacora - Historial de Lola - Reto 1
+# Bitacora - Historial de Lola - Reto 1
 
 - Nodos enlazados
 
@@ -52,3 +52,50 @@ cabeza
 Y asi los otros nodos quedan fuera del recorrido desde cabeza
 
 Y asi el recorrido solo entra al node de vacunation y al avanzar desde el primer nodo encuentra null y termina el while, asi que asi se ve que el enlace del nodo 1 al nodo 2 y del nodo 2 al 3 y ect se pierde, ya que el enlace del nodo 1 esta es con null y los otros nodes se pierden, si se calcula de nuevo el total desde cabeza el resultado va a ser solo $85.000 porque solo se visita el primer nodo.
+
+
+# MiniReto 2 
+
+Punto 1: dibujos antes de programar
+
+1. Lista vacía
+No hay nodos y cabeza y cola apuntan a null.
+__________________________
+| Lista vacia             |
+| cabeza: null            | ────> null
+| cola: null              | ────> null
+| tamanio: 0              |
+|_________________________|
+
+2. Lista con un nodo
+Cabeza y cola apuntan al mismo nodo.
+
+cabeza
+   |
+   v
+ _________________________
+| Nodo 1                  |
+| dato: Vacunacion        |
+| siguiente: null         | ────> null
+|_________________________|
+    ^
+    |
+   cola
+
+tamanio: 1
+
+
+3. Lista con varios nodos
+La cabeza apunta al primero y cola al ultimo.
+
+ cabeza                                cola
+   |                                    |
+   v                                    v
+ _________________________         _________________________
+| Nodo 1                  |       | Nodo 2                  |
+| dato: Vacunacion        |       | dato: Control de peso   |
+| siguiente: Nodo 2       | ────> | siguiente: null         | ──> null
+|_________________________|       |_________________________|
+
+tamanio: 2
+
