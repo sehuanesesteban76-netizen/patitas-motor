@@ -141,3 +141,7 @@ Size: 2
 └────────────────────────┘      └────────────────────────┘      └────────────────────────┘
 
 Size: 3
+
+### Verificacion de complejidad
+
+Verifique que mis funciones addAtTheBeginning y addAtTheEnd cumplieran con la complejidad O(1) ya que si se ve en las funciones las posiciones y los enlaces de cada nodo lo hago directamente con lo que se pide, un ejemplo con la funcion addTheBeginning cuando agrego un nuevo nodo en una lista que ya tiene nodos enlazo primero a mi nuevo nodo el siguiente nodo va a ser el que estaba en la cabeza y a mi nuevo nodo lo pongo directamente en la cabeza asi que la funcion no tiene  que ir uno por uno verificando que eso ya seria un complejidad O(n).
