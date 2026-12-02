@@ -145,3 +145,75 @@ Size: 3
 ### Verificacion de complejidad
 
 Verifique que mis funciones addAtTheBeginning y addAtTheEnd cumplieran con la complejidad O(1) ya que si se ve en las funciones las posiciones y los enlaces de cada nodo lo hago directamente con lo que se pide, un ejemplo con la funcion addTheBeginning cuando agrego un nuevo nodo en una lista que ya tiene nodos enlazo primero a mi nuevo nodo el siguiente nodo va a ser el que estaba en la cabeza y a mi nuevo nodo lo pongo directamente en la cabeza asi que la funcion no tiene  que ir uno por uno verificando que eso ya seria un complejidad O(n).
+
+# MiniReto 3
+
+### Punto 3 - Dibujos antes de programar la eliminacion
+
+Para los tres casos empiezo con la misma lista de tres nodos.
+
+
+    Head                                                        Tail
+      |                                                           |
+      v                                                           v
+ ________________________    ________________________    ________________________
+| Node 1                 |  | Node 2                 |  | Node 3                 |
+| Data: Vaccination      |  | Data: Weight control   |  | Data: Dental cleaning  |
+| Next: Node 2           |->| Next: Node 3           |->| Next: null             |--> null
+|________________________|  |________________________|  |________________________|
+
+Size: 3
+
+
+#### 1. Eliminar Head
+
+Elimino Node 1, Head pasa a Node 2 que era el siguiente de Node 1.
+Tail sigue apuntando a Node 3 y Size baja de 3 a 2.
+
+
+    Head                           Tail
+      |                              |
+      v                              v
+ ________________________    ________________________
+| Node 2                 |  | Node 3                 |
+| Data: Weight control   |  | Data: Dental cleaning  |
+| Next: Node 3           |->| Next: null             |--> null
+|________________________|  |________________________|
+
+Size: 2
+
+
+#### 2. Eliminar un nodo del medio
+
+Elimino Node 2 y cambio el Next de Node 1 para que apunte a Node 3.
+Head sigue en Node 1, Tail sigue en Node 3 y Size baja de 3 a 2.
+
+
+    Head                           Tail
+      |                              |
+      v                              v
+ ________________________    ________________________
+| Node 1                 |  | Node 3                 |
+| Data: Vaccination      |  | Data: Dental cleaning  |
+| Next: Node 3           |->| Next: null             |--> null
+|________________________|  |________________________|
+
+Size: 2
+
+
+#### 3. Eliminar Tail
+
+Elimino Node 3 y node 2 queda de ultimo, asi que su Next queda en null
+y Tail pasa a Node 2 head sigue en Node 1 y Size baja de 3 a 2.
+
+
+    Head                           Tail
+      |                              |
+      v                              v
+ ________________________    ________________________
+| Node 1                 |  | Node 2                 |
+| Data: Vaccination      |  | Data: Weight control   |
+| Next: Node 2           |->| Next: null             |--> null
+|________________________|  |________________________|
+
+Size: 2
