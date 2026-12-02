@@ -1,8 +1,8 @@
 const Node = require("../src/Nodo.js")
 
-const vacunation = new Node({
+const vaccination = new Node({
     date: "02/02",
-    motive: "vacunation",
+    motive: "vaccination",
     veterinarian: "Dr.Ríos",
     cost: 85000
 })
@@ -21,11 +21,11 @@ const dentalCleaning = new Node({
     cost: 150000
 })
 
-vacunation.next = weightControl;
+vaccination.next = weightControl;
 weightControl.next = dentalCleaning;
 dentalCleaning.next = null;
 
-const head = vacunation;
+const head = vaccination;
 
 
 let now = head

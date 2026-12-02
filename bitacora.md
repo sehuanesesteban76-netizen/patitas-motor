@@ -58,44 +58,86 @@ Y asi el recorrido solo entra al node de vacunation y al avanzar desde el primer
 
 Punto 1: dibujos antes de programar
 
-1. Lista vacía
+1. Lista vacía  (Agregue al incio)
 No hay nodos y cabeza y cola apuntan a null.
 __________________________
-| Lista vacia             |
-| cabeza: null            | ────> null
-| cola: null              | ────> null
-| tamanio: 0              |
+| Blank list              |
+| Head: null              | ────> null
+| Tail: null              | ────> null
+| size: 0                 |
 |_________________________|
 
-2. Lista con un nodo
+2. Lista con un nodo (Agregue al incio)
 Cabeza y cola apuntan al mismo nodo.
 
-cabeza
+  Head
    |
    v
  _________________________
 | Nodo 1                  |
-| dato: Vacunacion        |
-| siguiente: null         | ────> null
+| data: Vacunacion        |
+| Next: null              | ────> null
 |_________________________|
     ^
     |
-   cola
+   Tail
 
-tamanio: 1
+Size: 1
 
 
-3. Lista con varios nodos
+3. Lista con varios nodos (Agregue al inicio)
 La cabeza apunta al primero y cola al ultimo.
 
- cabeza                                cola
+  Head                                 Tail
    |                                    |
    v                                    v
  _________________________         _________________________
 | Nodo 1                  |       | Nodo 2                  |
-| dato: Vacunacion        |       | dato: Control de peso   |
-| siguiente: Nodo 2       | ────> | siguiente: null         | ──> null
+| Data: Vacunacion        |       | Data: Control de peso   |
+| Next: Nodo 2            | ────> | Next: null              | ──> null
 |_________________________|       |_________________________|
 
-tamanio: 2
+Size: 2
 
+
+4. Agregar  al final de una lista vacia 
+
+     Head
+      │
+      v
+┌────────────────────────┐
+│ Nodo 1                 │
+│ Data: Vacunacion       │
+│ Next: null             │ ────> null
+└────────────────────────┘
+      ^
+      │
+     Tail
+
+Size: 1
+
+5. Agregar al final de una lista con un nodo
+
+     Head                             Tail
+      │                                │
+      v                                v
+┌────────────────────────┐      ┌────────────────────────┐
+│ Nodo 1                 │      │ Nodo 2                 │
+│ Data: Vacunacion       │      │ Data: Control de peso  │
+│ Next: Nodo 2           │ ───► │ Next: null             │ ────► null
+└────────────────────────┘      └────────────────────────┘
+
+Size: 2
+
+6. Agregar al final de una lista con varios nodos
+
+    Head                                                             Tail
+      │                                                                │
+      ▼                                                                ▼
+┌────────────────────────┐      ┌────────────────────────┐      ┌────────────────────────┐
+│ Nodo 1                 │      │ Nodo 2                 │      │ Nodo 3                 │
+│ Data: Vacunacion       │      │ Data: Control de peso  │      │ Data: Limpieza dental  │
+│ Next: Nodo 2           │ ───► │ Next: Nodo 3           │ ───► │ Next: null             │ ────► null
+└────────────────────────┘      └────────────────────────┘      └────────────────────────┘
+
+Size: 3
