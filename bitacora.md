@@ -217,3 +217,26 @@ y Tail pasa a Node 2 head sigue en Node 1 y Size baja de 3 a 2.
 |________________________|  |________________________|
 
 Size: 2
+
+
+### Punto 6 - Complejidad de los metodos
+
+n es la cantidad de nodos que tiene la lista.
+
+| Metodo              | Tiempo en el peor caso | Espacio extra | Por que |
+| ------------------- |
+| lookFor             | O(n) | O(n) | Primero uso toArray para guardar los datos de todos los nodos en un arreglo y despues busco la primera coincidencia. |
+| insertAfterfrom     | O(n) | O(1) | Recorro la lista hasta encontrar el primer nodo que cumple la condicion. Cuando lo encuentro, solo cambio unos pocos enlaces. |
+| eliminate           | O(n) | O(1) | Recorro la lista hasta encontrar el primer nodo que cumple la condicion. Durante el recorrido guardo el nodo actual y el anterior. |
+
+#### Por que eliminar la cola requiere recorrer la lista
+
+Si tengo Node 1 → Node 2 → Node 3, Tail apunta a Node 3. Cada nodo solo tiene
+un Next para avanzar, asi que desde Node 3 no puedo regresar a Node 2.
+
+Para eliminar Node 3, empiezo desde Head y voy guardando el nodo anterior.
+Cuando llego a Node 3, ya tengo guardado Node 2. Entonces dejo el Next de
+Node 2 en null y hago que Tail apunte a Node 2.
+
+Eliminar la cola toma O(n) porque tengo que recorrer la lista para llegar
+al nodo anterior. Cambiar Next y Tail toma O(1) una vez lo encuentro.
