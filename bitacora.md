@@ -56,7 +56,7 @@ Y asi el recorrido solo entra al node de vacunation y al avanzar desde el primer
 
 # MiniReto 2 
 
-Punto 1: dibujos antes de programar
+### Punto 1: dibujos antes de programar
 
 1. Lista vacía  (Agregue al incio)
 No hay nodos y cabeza y cola apuntan a null.
@@ -240,3 +240,16 @@ Node 2 en null y hago que Tail apunte a Node 2.
 
 Eliminar la cola toma O(n) porque tengo que recorrer la lista para llegar
 al nodo anterior. Cambiar Next y Tail toma O(1) una vez lo encuentro.
+
+
+# Mini-reto 4
+
+### Punto 4: Comparación entre lista enlazada y arreglo
+
+| Operación | Lista enlazada | Arreglo | Explicación |
+|:--|:--:|:--:|:--|
+| Agregar al final | O(1) | O(1) salvo cuando se amplia el arreglo | La lista usa `tail` para enlazar el nuevo nodo. El arreglo usa `push`; ocasionalmente necesita ampliar su espacio. |
+| Agregar al inicio | O(1) | O(n) | La lista enlazada solo cambia `head`. El arreglo debe desplazar los elementos al usar el metodo `unshift`. |
+| Acceder a la atención número k | O(n) | O(1) | La lista avanza desde `head` hasta k. El arreglo accede directamente por el índice de ese elemento. |
+| Buscar una atención | O(n) | O(n) | En ambas estructuras puede ser necesario revisar los elementos uno por uno. |
+| Eliminar la primera atención | O(1) | O(n) | La lista mueve `head` al siguiente nodo. El arreglo desplaza los elementos al usar `shift`. |
