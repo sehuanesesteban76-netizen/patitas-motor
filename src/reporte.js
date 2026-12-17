@@ -1,109 +1,109 @@
-const clinicaRegistry = require("./registroClinico")
+const RegistroClinico = require("./registroClinico")
 
 
-//  Here in an array  I did de attentions that I will use for the report 
-const atentions = [
+// Arreglo de atenciones que se use para generar el reporte. 
+const atenciones = [
     {
-        pet: 'Lola',
-        date: '02/02',
-        motive: 'Annual vaccination',
-        veterinarian: 'Dr. Ríos',
-        cost: 85000
+        mascota: 'Lola',
+        fecha: '02/02',
+        motivo: 'Vacunación anual',
+        veterinario: 'Dr. Ríos',
+        costo: 85000
     },
     {
-        pet: 'Lola',
-        date: '15/03',
-        motive: 'Weight check',
-        veterinarian: 'Dr. Gómez',
-        cost: 40000
+        mascota: 'Lola',
+        fecha: '15/03',
+        motivo: 'Control de peso',
+        veterinario: 'Dr. Gómez',
+        costo: 40000
     },
     {
-        pet: 'Lola',
-        date: '20/05',
-        motive: 'Dental cleaning',
-        veterinarian: 'Dr. Ríos',
-        cost: 150000
+        mascota: 'Lola',
+        fecha: '20/05',
+        motivo: 'Limpieza dental',
+        veterinario: 'Dr. Ríos',
+        costo: 150000
     },
     {
-        pet: 'Toby',
-        date: '10/01',
-        motive: 'Limping consultation',
-        veterinarian: 'Dr. Gómez',
-        cost: 60000
+        mascota: 'Toby',
+        fecha: '10/01',
+        motivo: 'Consulta por cojera',
+        veterinario: 'Dr. Gómez',
+        costo: 60000
     },
     {
-        pet: 'Toby',
-        date: '12/01',
-        motive: 'Paw X-ray',
-        veterinarian: 'Dr. Gómez',
-        cost: 120000
+        mascota: 'Toby',
+        fecha: '12/01',
+        motivo: 'Radiografía de pata',
+        veterinario: 'Dr. Gómez',
+        costo: 120000
     },
     {
-        pet: 'Toby',
-        date: '05/04',
-        motive: 'Annual vaccination',
-        veterinarian: 'Dr. Ríos',
-        cost: 85000
+        mascota: 'Toby',
+        fecha: '05/04',
+        motivo: 'Vacunación anual',
+        veterinario: 'Dr. Ríos',
+        costo: 85000
     },
     {
-        pet: 'Mía',
-        date: '18/02',
-        motive: 'Spaying',
-        veterinarian: 'Dr. Ríos',
-        cost: 280000
+        mascota: 'Mía',
+        fecha: '18/02',
+        motivo: 'Esterilización',
+        veterinario: 'Dr. Ríos',
+        costo: 280000
     },
     {
-        pet: 'Mía',
-        date: '25/02',
-        motive: 'Post-surgical checkup',
-        veterinarian: 'Dr. Ríos',
-        cost: 0
+        mascota: 'Mía',
+        fecha: '25/02',
+        motivo: 'Control posquirúrgico',
+        veterinario: 'Dr. Ríos',
+        costo: 0
     }
 ];
 
-// Here  I did the registry where I did the registries
-const registry = new clinicaRegistry()
+// Cree el registro clinico donde voy a guardar los historiales.
+const registro = new RegistroClinico()
 
-// With this cicle I registried each pet with their linked list (Attentions)
-for (const appointment of atentions) {
-    const pet = appointment.pet
-    const attention = {
-        date: appointment.date,
-        motive: appointment.motive,
-        veterinarian: appointment.veterinarian,
-        cost: appointment.cost
+// Con este ciclo registre cada mascota y guarde sus atenciones en una lista enlazada.
+for (const turno of atenciones) {
+    const mascota = turno.mascota
+    const atencion = {
+        fecha: turno.fecha,
+        motivo: turno.motivo,
+        veterinario: turno.veterinario,
+        costo: turno.costo
     }
 
-    registry.registerAttention(pet, attention)
+    registro.registrarAtencion(mascota, atencion)
 }
 
-// With this cicle I show the pet's history, size, and the cost for pet 
+// Este ciclo muestra el historial, la cantidad de atenciones y el costo total de cada mascota. 
 
-for(const [pet, history] of registry.history){
-    console.log (pet, " su historial es: ", history)
-    console.log (pet, " Apariciones: ", history.size)
-    let counterCost = 0
-    let now =  history.head
-    while (now !== null){
-        counterCost += now.data.cost
-        now = now.next
+for(const [mascota, historial] of registro.historiales){
+    console.log (mascota, " su historial es: ", historial)
+    console.log (mascota, " Atenciones: ", historial.tamanio)
+    let costoTotal = 0
+    let actual =  historial.cabeza
+    while (actual !== null){
+        costoTotal += actual.dato.costo
+        actual = actual.siguiente
     }
     
-    console.log (pet, " costo total: ", counterCost)
+    console.log (mascota, " costo total: ", costoTotal)
 }
 
-// with this function and cicle  I found the las vaccination and if the attention hasn't it, it will show the message "Sin registro"
-function lastVaccination(attention) {
-    return attention.motive.toLowerCase().includes("annual vaccination")
+// This function I would call "lastVaccination"
+function ultimaVacunacion(atencion) {
+    return atencion.motivo.toLowerCase().includes("vacunación anual")
 }
 
-for (const [pet, history] of registry.history) {
-    const namePet = pet
-    const registryPet = history
-    const found = registryPet.lookFor(lastVaccination)
-    if (found === null){
-        console.log(pet, " Sin registro")
+for (const [mascota, historial] of registro.historiales) {
+    const nombreMascota = mascota
+    const historialMascota = historial
+    const encontrada = historialMascota.buscar(ultimaVacunacion)
+    if (encontrada === null){
+        console.log(mascota, " Sin registro")
     }else{
-        console.log(namePet, " ", found)
+        console.log(nombreMascota, " ", encontrada)
     }
 }

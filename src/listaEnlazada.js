@@ -1,119 +1,129 @@
-const Node = require("./Nodo.js")
+const Nodo = require("./Nodo.js")
 
-class linkedList {
+// I would call this class "ListaEnlazada"
+class ListaEnlazada {
     constructor() {
-        this.head = null
-        this.tail = null
-        this.size = 0
+        this.cabeza = null
+        this.cola = null
+        this.tamanio = 0
     }
 
-    addAtTheEnd(data) {
-        const newNode = new Node(data)
+    // I  would call this method "addAtTheEnd"
+    agregarAlFinal(dato) {
+        const nuevoNodo = new Nodo(dato)
 
-        if (this.head === null) {
-            this.head = newNode
-            this.tail = newNode
+        if (this.cabeza === null) {
+            this.cabeza = nuevoNodo
+            this.cola = nuevoNodo
         } else {
-            this.tail.next = newNode
-            this.tail = newNode
+            this.cola.siguiente = nuevoNodo
+            this.cola = nuevoNodo
         }
-        this.size += 1
+        this.tamanio += 1
     }
 
-    addAtTheBeginning(data) {
-        const newNode = new Node(data)
+    // I  would call this method "addAtTheBeginning"
+    agregarAlInicio(dato) {
+        const nuevoNodo = new Nodo(dato)
 
-        if (this.head === null) {
-            this.head = newNode
-            this.tail = newNode
+        if (this.cabeza === null) {
+            this.cabeza = nuevoNodo
+            this.cola = nuevoNodo
         } else {
-            newNode.next = this.head
-            this.head = newNode
+            nuevoNodo.siguiente = this.cabeza
+            this.cabeza = nuevoNodo
         }
-        this.size += 1
+        this.tamanio += 1
     }
 
-    traverse(callback) {
-        let now = this.head
-        while (now !== null) {
-            callback(now.data)
-            now = now.next
+    // I  would call this method "traverse"
+    recorrer(funcion) {
+        let actual = this.cabeza
+        while (actual !== null) {
+            funcion(actual.dato)
+            actual = actual.siguiente
         }
     }
-
-    toArray() {
-        let now = this.head
-        const datasArray = []
-        while (now !== null) {
-            datasArray.push(now.data)
-            now = now.next
+    
+    // I  would call this method "toArray"
+    aArreglo() {
+        let actual = this.cabeza
+        const arregloDatos = []
+        while (actual !== null) {
+            arregloDatos.push(actual.dato)
+            actual = actual.siguiente
         }
-        return datasArray
+        return arregloDatos
     }
 
-    isEmpty() {
-        return this.size === 0
+    // I  would call this method "isEmpty"
+    estaVacia() {
+        return this.tamanio === 0
     }
 
-    getSize() {
-        return this.size
+    // I  would call this method "getSize"
+    obtenerTamanio() {
+        return this.tamanio
     }
 
-    lookFor(condition) {
-        const data = this.toArray()
+    // I  would call this method "lookFor"
+    buscar(condicion) {
+        const dato = this.aArreglo()
 
-        const fact = data.find((fact) => {
-            return condition(fact)
+        const datoEncontrado = dato.find((datoEncontrado) => {
+            return condicion(datoEncontrado)
         })
 
-        if (fact === undefined) return null
+        if (datoEncontrado === undefined) return null
 
-        return fact
+        return datoEncontrado
     }
 
-    insertAfterfrom(condition, data) {
-        const newNode = new Node(data)
-        let node = null
-        for (let now = this.head; now !== null; now = now.next) {
-            if (condition(now.data)) {
-                node = now
+    // I  would call this method "insertAfterFrom"
+    insertarDespuesDe(condicion, dato) {
+        const nuevoNodo = new Nodo(dato)
+        let nodo = null
+        for (let actual = this.cabeza; actual !== null; actual = actual.siguiente) {
+            if (condicion(actual.dato)) {
+                nodo = actual
                 break
             }
         }
-        if (node === null) return null
+        if (nodo === null) return null
 
-        if (node === this.tail) {
-            this.tail.next = newNode
-            this.tail = newNode
+        if (nodo === this.cola) {
+            this.cola.siguiente = nuevoNodo
+            this.cola = nuevoNodo
         } else {
-            newNode.next = node.next
-            node.next = newNode
+            nuevoNodo.siguiente = nodo.siguiente
+            nodo.siguiente = nuevoNodo
         }
 
-        this.size += 1
+        this.tamanio += 1
     }
 
-    eliminate(condition) {
-        let node = this.head
-        let beforeNode = null
-        while (node !== null) {
-            if (condition(node.data)) {
-                if (beforeNode === null) {
-                    this.head = node.next
+    // I  would call this method "eliminate"
+    eliminar(condicion) {
+        let nodo = this.cabeza
+        let nodoAnterior = null
+        while (nodo !== null) {
+            if (condicion(nodo.dato)) {
+                if (nodoAnterior === null) {
+                    this.cabeza = nodo.siguiente
                 } else {
-                    beforeNode.next = node.next
+                    nodoAnterior.siguiente = nodo.siguiente
                 }
 
-                if (node === this.tail) {
-                    this.tail = beforeNode
+                if (nodo === this.cola) {
+                    this.cola = nodoAnterior
                 }
 
-                this.size -= 1
-                return node.data
+                this.tamanio -= 1
+                return nodo.dato
             }
 
-            beforeNode = node
-            node = node.next
+            nodoAnterior = nodo
+            nodo = nodo.siguiente
         }
 
         return null
@@ -121,4 +131,4 @@ class linkedList {
 
 }
 
-module.exports = linkedList
+module.exports = ListaEnlazada

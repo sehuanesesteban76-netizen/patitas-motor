@@ -1,10 +1,11 @@
-class Node{
-    constructor(data){
-        this.data = data;
-        this.next = null;
+// I would call this class "node" 
+class Nodo{
+    constructor(dato){
+        this.dato = dato;
+        this.siguiente = null;
 
 
     }
 }
 
-module.exports = Node;
+module.exports = Nodo;
