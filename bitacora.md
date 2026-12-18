@@ -382,3 +382,23 @@ Compare los horarios y tiempos de espera calculados manualmente con los resultad
 | Nala | General | 10:00 | 10:00 | 80 min | 80 min |
 
 Los resultados del programa coinciden con el cálculo manual, la simulación respeta las horas de llegada, atiende un turno cada 20 minutos y da prioridad a las urgencias, para hacer el calculo manual segui esa logica haciendo el calculo con el programa y por eso dan el mismo resultado.
+
+
+# MiniReto 7: Deshacer y rehacer: la pila
+
+### Punto 5: Traza de deshacer y rehacer
+
+En las pilas, el primer elemento representa el tope. El historial muestra las atenciones que quedan registradas después de cada paso.
+
+| Paso | Acción | Pila de deshacer (tope primero) | Pila de rehacer (tope primero) | Historial |
+|---:|---|---|---|---|
+| 1 | Agregar A | Agregar A | Vacía | A |
+| 2 | Agregar B | Agregar B, Agregar A | Vacía | A, B |
+| 3 | Eliminar A | Eliminar A, Agregar B, Agregar A | Vacía | B |
+| 4 | Deshacer | Agregar B, Agregar A | Eliminar A | A, B |
+| 5 | Deshacer | Agregar A | Agregar B, Eliminar A | A |
+| 6 | Rehacer | Agregar B, Agregar A | Eliminar A | A, B |
+| 7 | Agregar C | Agregar C, Agregar B, Agregar A | Vacía | A, B, C |
+| 8 | Rehacer | Agregar C, Agregar B, Agregar A | Vacía | A, B, C |
+
+En el paso 7, agregar C vacía la pila de rehacer. Por eso, en el paso 8 no hay ninguna acción disponible para rehacer y el historial se mantiene como A, B y C.
