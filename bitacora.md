@@ -335,3 +335,50 @@ El arreglo fue más rápido para agregar los turnos con `push`. Para retirarlos,
 | Retirar del frente | O(1) | O(n) con `shift` | La Cola mueve `frente` al siguiente nodo. El arreglo desplaza los elementos restantes. |
 
 Los tiempos pueden variar según el computador, por ejemplo la comparación muestra que, para esta prueba, retirar elementos del frente fue mucho más rápido con la Cola basada en nodos que con `shift`.
+
+## MiniReto 6: Urgencias Primero
+
+### Punto 2: cálculo manual del orden de atención
+
+Cada atención dura 20 minutos y se atiende primero a las urgencias que ya llegaron; si no hay urgencias esperando, se atiende a la siguiente consulta general.
+
+| Orden | Mascota | Tipo | Hora de llegada | Inicio de atención | Tiempo de espera |
+|:--:|:--|:--|:--:|:--:|--:|
+| 1 | Toby | General | 08:00 | 08:00 | 0 minutos |
+| 2 | Luna | Urgencia | 08:10 | 08:20 | 10 minutos |
+| 3 | Kira | Urgencia | 08:25 | 08:40 | 15 minutos |
+| 4 | Rocky | Urgencia | 09:00 | 09:00 | 0 minutos |
+| 5 | Max | General | 08:05 | 09:20 | 75 minutos |
+| 6 | Simón | General | 08:20 | 09:40 | 80 minutos |
+| 7 | Nala | General | 08:40 | 10:00 | 80 minutos |
+
+Toby empieza a las 08:00 y termina a las 08:20. Para esa hora ya llegaron Max, Luna y Simón. Como Luna es una urgencia, se atiende primero.
+
+El tiempo de espera se calcula restando la hora de llegada de la hora de inicio de atención. En el caso de Luna: 08:20 − 08:10 = 10 minutos.
+
+### Punto 5: Tiempo promedio de espera
+
+Para calcular el promedio de espera, sumé los minutos que esperó cada mascota y dividí el resultado entre la cantidad de turnos de su tipo.
+
+| Tipo de turno | Tiempos de espera | Cálculo | Promedio |
+|---|---|---:|---:|
+| Urgencia | Luna: 10 min, Kira: 15 min, Rocky: 0 min | (10 + 15 + 0) / 3 | 8,33 min |
+| General | Toby: 0 min, Max: 75 min, Simón: 80 min, Nala: 80 min | (0 + 75 + 80 + 80) / 4 | 58,75 min |
+
+El promedio de espera de los turnos de urgencia fue de **8,33 minutos** y el de los turnos generales fue de **58,75 minutos**, la diferencia es porque los turnos de urgencia tienen prioridad cuando ya están esperando.
+
+### Punto 6: Comparación entre el cálculo manual y el programa
+
+Compare los horarios y tiempos de espera calculados manualmente con los resultados de `simulacion.js`.
+
+| Mascota | Tipo | Inicio manual | Inicio del programa | Espera manual | Espera del programa |
+|---|---|---:|---:|---:|---:|
+| Toby | General | 08:00 | 08:00 | 0 min | 0 min |
+| Luna | Urgencia | 08:20 | 08:20 | 10 min | 10 min |
+| Kira | Urgencia | 08:40 | 08:40 | 15 min | 15 min |
+| Rocky | Urgencia | 09:00 | 09:00 | 0 min | 0 min |
+| Max | General | 09:20 | 09:20 | 75 min | 75 min |
+| Simón | General | 09:40 | 09:40 | 80 min | 80 min |
+| Nala | General | 10:00 | 10:00 | 80 min | 80 min |
+
+Los resultados del programa coinciden con el cálculo manual, la simulación respeta las horas de llegada, atiende un turno cada 20 minutos y da prioridad a las urgencias, para hacer el calculo manual segui esa logica haciendo el calculo con el programa y por eso dan el mismo resultado.
