@@ -416,3 +416,30 @@ En el paso 7, agregar C vacía la pila de rehacer. Por eso, en el paso 8 no hay 
 | Map de RegistroClinico | Asociativo por clave | Relaciona el nombre de cada mascota con su lista de atenciones. | Buscar, agregar u obtener una mascota: O(1) promedio. Buscar una atención dentro de su lista: O(n). |
 | Recepcion | Prioridad y FIFO | Administra una cola para urgencias y otra para turnos generales. Llama primero a urgencias y conserva FIFO en cada cola. | Registrar llegada: O(1). Llamar al siguiente: O(1). |
 | Editor | LIFO mediante dos pilas | Registra acciones sobre los historiales y permite deshacerlas y rehacerlas. | Agregar atención: O(1) promedio. Eliminar, deshacer o rehacer: O(n) en el peor caso, porque pueden buscar o insertar una atención en la lista enlazada. |
+
+
+# Mini-reto 9: El catalogo  de servicio anidado
+
+### Punto 2: Diseño de las funciones recursivas
+
+| Función | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| `contarServicios(categoria)` | La categoría no tiene subcategorías. Se cuentan sus servicios directos. | Llama a `contarServicios` para cada subcategoría. | Suma los servicios directos de la categoría y los resultados de sus subcategorías. |
+| `listarCatalogo(categoria, nivel)` | La categoría no tiene subcategorías; se muestra y ya no se hacen más llamadas recursivas. | Llama a `listarCatalogo` para cada subcategoría, aumentando `nivel`. | Muestra primero la categoría y sus servicios con la sangría correspondiente; después muestra las subcategorías. |
+| `profundidad(categoria)` | La categoría no tiene subcategorías; su profundidad es 1. | Llama a `profundidad` para cada subcategoría. | Toma la mayor profundidad de las subcategorías y le suma 1 por la categoría actual. |
+
+
+### Punto 7: Traza de llamadas de `contarServicios`
+
+La categoria “Cirugías” no tiene servicios directos. Sus subcategorías son “Esterilización”, con dos servicios, y “Limpieza dental”, con un servicio.
+
+| Paso | Pila de llamadas (de abajo hacia arriba) | Acción y resultado |
+|---:|---|---|
+| 1 | `contarServicios("Cirugías")` | Empieza con 0 servicios directos y revisa sus subcategorías. |
+| 2 | `contarServicios("Cirugías")` → `contarServicios("Esterilización")` | “Esterilización” cuenta sus dos servicios: Gata y Perra. No tiene subcategorías, así que devuelve 2. |
+| 3 | `contarServicios("Cirugías")` | Recibe el 2 y lo suma a su total. Ahora lleva 2. |
+| 4 | `contarServicios("Cirugías")` → `contarServicios("Limpieza dental")` | “Limpieza dental” cuenta su servicio “Con anestesia”. No tiene subcategorías, así que devuelve 1. |
+| 5 | `contarServicios("Cirugías")` | Recibe el 1 y lo suma a su total. Ahora lleva 3. |
+| 6 | Vacía | “Cirugías” termina y devuelve 3. |
+
+El resultado de `contarServicios("Cirugías")` es **3 servicios**. Las llamadas a “Esterilización” y “Limpieza dental” se hacen una después de la otra: primero retorna 2 la primera subcategoría y luego se procesa la siguiente.
