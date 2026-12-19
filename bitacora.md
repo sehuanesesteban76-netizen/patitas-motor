@@ -402,3 +402,17 @@ En las pilas, el primer elemento representa el tope. El historial muestra las at
 | 8 | Rehacer | Agregar C, Agregar B, Agregar A | Vacía | A, B, C |
 
 En el paso 7, agregar C vacía la pila de rehacer. Por eso, en el paso 8 no hay ninguna acción disponible para rehacer y el historial se mantiene como A, B y C.
+
+# MiniReto 8: Patitas V0.2: La recepcion completa 
+
+### Punto 5: Estructuras del motor
+
+| Estructura | Principio | Uso en Patitas | Complejidad de operaciones principales |
+|---|---|---|---|
+| Nodo | Enlace secuencial | Guarda una atención y la referencia al siguiente nodo. | Crear nodo: O(1). Acceder a sus propiedades: O(1). |
+| ListaEnlazada | Secuencial | Guarda las atenciones de cada mascota en orden. | Agregar al inicio/final: O(1). Recorrer o buscar: O(n). Eliminar o insertar después de buscar por condición: O(n). Consultar tamaño: O(1). |
+| Cola | FIFO | Conserva los turnos y los entrega en orden de llegada dentro de cada tipo. | Encolar: O(1). Desencolar: O(1). Ver el frente, consultar si está vacía y consultar tamaño: O(1). |
+| Pila | LIFO | Guarda las acciones del editor para deshacerlas o rehacerlas. | Apilar: O(1). Desapilar: O(1). Ver el tope, consultar si está vacía y consultar tamaño: O(1). |
+| Map de RegistroClinico | Asociativo por clave | Relaciona el nombre de cada mascota con su lista de atenciones. | Buscar, agregar u obtener una mascota: O(1) promedio. Buscar una atención dentro de su lista: O(n). |
+| Recepcion | Prioridad y FIFO | Administra una cola para urgencias y otra para turnos generales. Llama primero a urgencias y conserva FIFO en cada cola. | Registrar llegada: O(1). Llamar al siguiente: O(1). |
+| Editor | LIFO mediante dos pilas | Registra acciones sobre los historiales y permite deshacerlas y rehacerlas. | Agregar atención: O(1) promedio. Eliminar, deshacer o rehacer: O(n) en el peor caso, porque pueden buscar o insertar una atención en la lista enlazada. |

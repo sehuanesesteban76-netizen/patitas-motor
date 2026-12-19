@@ -45,7 +45,7 @@ class Editor {
         }
 
         const atencionEliminada = nodoActual.dato
-        const atencionAnterior = null
+        let atencionAnterior = null
 
         if (nodoAnterior !== null) {
             atencionAnterior = nodoAnterior.dato
