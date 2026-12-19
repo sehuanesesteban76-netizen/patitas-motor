@@ -103,9 +103,91 @@ function profundidad(categoria) {
 
     return profundidadMaxima + 1;
 }
+
+function buscarServicio(categoria, nombre) {
+    for (const servicio of categoria.servicios) {
+        if (servicio.nombre === nombre) {
+            return servicio;
+        }
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        const encontrado = buscarServicio(subcategoria, nombre);
+
+        if (encontrado !== null) {
+            return encontrado;
+        }
+    }
+
+    return null;
+}
+
+
+function rutaDeServicio(categoria, nombre) {
+    for (const servicio of categoria.servicios) {
+        if (servicio.nombre === nombre) {
+            return [categoria.nombre, servicio.nombre];
+        }
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        const rutaSubcategoria = rutaDeServicio(subcategoria, nombre);
+
+        if (rutaSubcategoria !== null) {
+            return [categoria.nombre, ...rutaSubcategoria];
+        }
+    }
+
+    return null;
+}
+
+function sumarPrecios(categoria) {
+    let total = 0;
+
+    for (const servicio of categoria.servicios) {
+        total += servicio.precio;
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        total += sumarPrecios(subcategoria);
+    }
+
+    return total;
+}
+
+function precioPaquete(categoria) {
+    const total = sumarPrecios(categoria);
+    return total * 0.9;
+}
+
+function serviciosEnRango(categoria, min, max) {
+    const serviciosEncontrados = [];
+
+    for (const servicio of categoria.servicios) {
+        if (servicio.precio >= min && servicio.precio <= max) {
+            serviciosEncontrados.push(servicio);
+        }
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        const serviciosSubcategoria =
+            serviciosEnRango(subcategoria, min, max);
+
+        for (const servicio of serviciosSubcategoria) {
+            serviciosEncontrados.push(servicio);
+        }
+    }
+
+    return serviciosEncontrados;
+}
+
 module.exports = {
     catalogo,
     contarServicios,
     listarCatalogo,
-    profundidad
+    profundidad,
+    buscarServicio,
+    rutaDeServicio,
+    precioPaquete,
+    serviciosEnRango
 }

@@ -443,3 +443,26 @@ La categoria “Cirugías” no tiene servicios directos. Sus subcategorías son
 | 6 | Vacía | “Cirugías” termina y devuelve 3. |
 
 El resultado de `contarServicios("Cirugías")` es **3 servicios**. Las llamadas a “Esterilización” y “Limpieza dental” se hacen una después de la otra: primero retorna 2 la primera subcategoría y luego se procesa la siguiente.
+
+# MiniReto 10: Buscar en profundidad: Rutas y paquetes 
+
+### Punto 6: Error de aplicar el descuento en cada llamada recursiva
+
+Para el paquete de “Cirugías”, primero sumo los precios sin descuento:
+
+- Esterilización: $280.000 + $350.000 = $630.000
+- Limpieza dental: $150.000
+- Total: $630.000 + $150.000 = $780.000
+
+El descuento se aplica una sola vez al total:
+
+$780.000 × 0,9 = $702.000
+
+Un error sería descontar el 10 % en cada subcategoría y también en “Cirugías”:
+
+- Esterilización: $630.000 × 0,9 = $567.000
+- Limpieza dental: $150.000 × 0,9 = $135.000
+- Subtotal con descuentos repetidos: $567.000 + $135.000 = $702.000
+- Descuento repetido en “Cirugías”: $702.000 × 0,9 = $631.800
+
+El resultado incorrecto seria $631.800, se aplica el descuento más de una vez, aunque el paquete solo debe recibir un descuento. Por eso `sumarPrecios` calcula primero el total sin descuentos y `precioPaquete` aplica el 10 % una sola vez al final.
