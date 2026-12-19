@@ -1,90 +1,54 @@
-# Patitas Motor (v0.2)
+## Patitas Motor v1.0
 
-## Descripción
+Patitas Motor es un proyecto de práctica hecho en JavaScript y Node.js que simula el trabajo de una clínica veterinaria: organiza los turnos, registra las atenciones en el historial de cada mascota y permite corregir registros. También incluye un catálogo de servicios organizado por categorías.
 
-Patitas Motor es un proyecto de JavaScript para administrar los historiales clínicos de las mascotas de una veterinaria. Durante los mini-retos se construyen y conectan distintas estructuras de datos para registrar atenciones, organizar turnos y corregir acciones.
+### Estructuras principales
 
-La versión v0.2 integra nodos, listas enlazadas, colas y pilas en una simulación de una mañana en la clínica.
+| Estructura | Uso en Patitas |
+|---|---|
+| `Nodo` | Guarda un dato y la referencia al siguiente nodo. |
+| `ListaEnlazada` | Conserva las atenciones del historial de cada mascota. También tiene operaciones recursivas. |
+| `Cola` | Organiza los turnos de la sala de espera según el orden de llegada. |
+| `Pila` | Permite deshacer y rehacer acciones del registro clínico. |
+| `Map` | Relaciona el nombre de cada mascota con su historial. |
+| Catálogo anidado | Organiza servicios y categorías dentro de otras categorías. |
 
-## Objetivo del proyecto
+### Mini-retos del Día 3
 
-Practicar el uso de estructuras de datos y comprender cómo se pueden combinar para resolver situaciones de un sistema veterinario.
+#### Mini-reto 9: Catálogo de servicios
 
-## Funcionalidades
+Se crea un catálogo anidado para organizar los servicios de la clínica. Se usan funciones recursivas para recorrerlo, contar y listar servicios y calcular el precio de un paquete.
 
-- Crear nodos y enlazarlos para guardar atenciones.
-- Usar listas enlazadas para administrar el historial de cada mascota.
-- Buscar, insertar y eliminar atenciones mediante condiciones.
-- Organizar los turnos con dos colas: urgencias y generales.
-- Dar prioridad a urgencias, conservando el orden de llegada dentro de cada cola.
-- Simular una mañana con siete turnos y calcular sus horas de atención y tiempos de espera.
-- Guardar las atenciones terminadas en los historiales de las mascotas.
-- Usar un editor con pilas para deshacer y rehacer acciones.
-- Manejar el intento de llamar un turno cuando la sala está vacía sin producir un error.
+#### Mini-reto 10: Búsquedas recursivas
 
-## Mini-retos del Día 1
+Se implementan búsquedas recursivas en el catálogo para encontrar servicios, obtener la ruta de un servicio y filtrar servicios por su precio.
 
-### Mini-reto 1: El nodo y el primer historial
+#### Mini-reto 11: Recursión en listas enlazadas
 
-- Se crea la clase `Nodo`, con un dato y una referencia al siguiente nodo.
-- Se construyen manualmente tres nodos con las atenciones de Lola.
-- Se enlazan en orden cronológico y se recorre la cadena con un ciclo `while`.
-- Se calcula el costo total del historial.
+Se agregan operaciones recursivas para trabajar con listas enlazadas y se comparan con sus versiones iterativas. También se observa qué ocurre cuando una lista tiene muchos nodos y la recursión supera la capacidad de la pila de llamadas.
 
-### Mini-reto 2: La lista enlazada
+#### Mini-reto 12: Integración del motor
 
-- Se crea la clase `ListaEnlazada`, que administra la cabeza, la cola y el tamaño.
-- Se agregan métodos para insertar al inicio y al final.
-- Se implementan métodos para recorrer la lista y convertir sus datos en un arreglo.
-- Se comprueban los casos de lista vacía, un nodo y varios nodos.
-
-### Mini-reto 3: Buscar, insertar y eliminar
-
-- Se agrega la búsqueda de datos mediante una condición.
-- Se inserta un nodo después de otro nodo que cumpla una condición.
-- Se elimina el primer nodo que cumpla una condición.
-- Se revisan casos como eliminar la cabeza, un nodo intermedio, la cola o un elemento inexistente.
-
-### Mini-reto 4: Historiales de varias mascotas
-
-- Se crea un registro clínico que relaciona cada mascota con su propia lista enlazada.
-- Se cargan las atenciones de Lola, Toby y Mía.
-- Se genera un reporte con los historiales, la cantidad de atenciones y el costo total por mascota.
-- Se busca la vacunación de cada mascota y se muestra “Sin registro” si no tiene una.
-
-## Mini-retos del Día 2
-
-### Mini-reto 5: Sala de espera con cola FIFO
-
-- Se implementa una cola con nodos y referencias al frente y al final.
-- Se encolan y desencolan turnos conservando el orden FIFO.
-- Se compara el rendimiento de la cola con las operaciones `push` y `shift` de un arreglo.
-
-### Mini-reto 6: Recepción con prioridad
-
-- Se administran dos colas: una para urgencias y otra para turnos generales.
-- Se atienden primero las urgencias que ya llegaron.
-- Se simulan siete turnos, con atenciones de 20 minutos.
-- Se muestran las horas de llegada e inicio y el tiempo de espera.
-
-### Mini-reto 7: Deshacer y rehacer
-
-- Se implementa una pila LIFO usando nodos.
-- Se crea un editor que registra acciones sobre los historiales clínicos.
-- Se usan dos pilas para deshacer y rehacer acciones.
-- Una acción nueva vacía la pila de rehacer.
-
-### Mini-reto 8: Patitas v0.2, la recepción completa
-
-- Se integra la recepción con el editor y los historiales clínicos.
-- Cada atención terminada se registra en el historial de la mascota.
-- Se simula un error de registro y se corrige con la acción de deshacer.
-- Se muestra el reporte de la mañana y los historiales actualizados.
-- Se verifica que llamar un turno con la sala vacía no produzca un error.
+Se integran el catálogo, la recepción, las colas, las pilas y los historiales en una demostración. La simulación muestra los turnos atendidos, registra cada atención, corrige un registro equivocado con deshacer y presenta los historiales finales. También contempla el caso de llamar al siguiente turno cuando la sala está vacía.
 
 ## Ejecución
 
-Para mostrar el reporte clínico del Día 1, ejecuta desde la carpeta principal:
+Ejecuta los comandos desde la carpeta principal del proyecto.
+
+Para iniciar la demostración completa:
+
+```bash
+node demo.js
+```
+
+Para ejecutar las pruebas generales de las estructuras:
+
+```bash
+node pruebas/todo.js
+```
+
+Para mostrar el reporte clínico del Día 1:
 
 ```bash
 node src/reporte.js
+```

@@ -534,3 +534,44 @@ El método `obtenerTamanio()` que ya tiene la lista devuelve el contador guardad
 | Imprimir el historial al revés | Iterativa con una estructura auxiliar | Aunque la versión recursiva no crea una pila explícita, usa la pila de llamadas y puede desbordarse con listas largas. La versión iterativa necesitaría guardar temporalmente los nodos en un arreglo o una pila. |
 
 Mantendría las versiones recursivas para practicar y comparar. Para el uso oficial del motor, elegiría las versiones iterativas para evitar el límite de profundidad de la pila de llamadas. Para consultar el tamaño usaría el contador que la lista ya mantiene.
+
+# MiniReto 12
+
+### Punto 5: Estructuras del motor y complejidades
+
+| Estructura | Principio | Uso en Patitas | Operaciones principales |
+|---|---|---|---|
+| `Nodo` | Secuencial: guarda un dato y una referencia al siguiente nodo. | Es la unidad que enlaza las atenciones de las listas. | Crear un nodo y acceder a sus propiedades: **O(1)**. |
+| `ListaEnlazada` | Secuencial. | Guarda las atenciones en el historial de cada mascota. | Agregar al inicio: **O(1)**. Agregar al final con referencia a la cola: **O(1)**. Buscar o eliminar según una condición: **O(n)**. |
+| `Cola` | FIFO: primero en entrar, primero en salir. | Organiza los turnos generales y de urgencia. | Encolar, desencolar y consultar el frente: **O(1)**. |
+| `Pila` | LIFO: último en entrar, primero en salir. | Guarda las acciones que se pueden deshacer o rehacer. | Apilar, desapilar y consultar el tope: **O(1)**. |
+| `Map` en `RegistroClinico` | Acceso por clave; no sigue FIFO ni LIFO. | Relaciona el nombre de cada mascota con su historial. | `has`, `set` y `get`: **O(1) promedio**. |
+| Catálogo anidado | Jerárquico: contiene categorías y subcategorías. | Organiza los servicios y sus precios. | Recorrer, listar, buscar o sumar precios: **O(n)**, donde `n` es la cantidad de elementos recorridos. La memoria de la recursión depende de la profundidad del catálogo. |
+
+La complejidad **O(n)** significa que el trabajo puede crecer con la cantidad de elementos que se recorren. En las operaciones de la lista, `n` es la cantidad de nodos; en el catálogo, es la cantidad de categorías y servicios visitados.
+
+
+## Cierre del Día 3: resumen de los 12 mini-retos
+
+Durante los tres días construí Patitas Motor paso a paso empece con nodos e historiales y terminé integrando las estructuras en una demostración completa. Tambien practique recursión en catálogos y listas enlazadas.
+
+| Mini-reto | Problema trabajado | Estructura elegida | ¿Por qué la elegí? |
+|---:|---|---|---|
+| 1 | Crear atenciones enlazadas para una mascota. | `Nodo` | Cada nodo guarda una atención y una referencia al siguiente nodo. |
+| 2 | Guardar varias atenciones en el historial. | `ListaEnlazada` | Permite conectar las atenciones en orden y agregar elementos al inicio o al final. |
+| 3 | Buscar, insertar y eliminar atenciones. | `ListaEnlazada` | Sus enlaces permiten recorrer los nodos y modificar el historial. |
+| 4 | Mantener los historiales de varias mascotas y generar reportes. | `Map` y `ListaEnlazada` | El `Map` relaciona cada mascota con su historial; la lista conserva sus atenciones. |
+| 5 | Organizar los turnos de llegada. | `Cola` | El principio FIFO respeta el orden de llegada. |
+| 6 | Dar prioridad a los turnos urgentes. | Dos `Cola` | Una cola guarda las urgencias y otra los turnos generales, para llamar primero a una urgencia cuando está disponible. |
+| 7 | Deshacer y rehacer cambios en los historiales. | `Pila` | El principio LIFO permite revertir primero la acción más reciente. Se usan dos pilas: una para deshacer y otra para rehacer. |
+| 8 | Integrar la recepción, los historiales, el catálogo y la corrección de errores. | `Cola`, `Pila` y `ListaEnlazada` | Cada estructura cumple una parte de la simulación: turnos, acciones reversibles e historiales. |README.md
+| 9 | Recorrer el catálogo para contar, listar y calcular precios. | Catálogo anidado y recursión | La recursión permite procesar categorías que contienen otras categorías. |
+| 10 | Buscar servicios, rutas y precios dentro del catálogo. | Catálogo anidado y recursión | La búsqueda recursiva puede avanzar por distintos niveles de categorías. |
+| 11 | Aplicar operaciones recursivas a los historiales. | `ListaEnlazada` y recursión | Los nodos enlazados permiten resolver operaciones avanzando desde un nodo al siguiente. |
+| 12 | Mostrar el motor completo funcionando. | `Cola`, `Pila`, `ListaEnlazada` y catálogo anidado | La demostración reúne las estructuras practicadas para simular la mañana de la clínica. |
+
+### Reflexión final
+
+Elegi cada estructura pensando en cómo se comporta la información. Usé colas para respetar el orden de los turnos, pilas para deshacer y rehacer las acciones más recientes, y listas enlazadas para conectar las atenciones de cada mascota. Para relacionar mascotas con historiales usé un `Map`, y para recorrer las categorías del catálogo practiqué recursión.
+
+La integración me ayudó a entender que un mismo programa puede combinar varias estructuras, cada una con una responsabilidad distinta.

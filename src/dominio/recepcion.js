@@ -1,4 +1,4 @@
-const cola = require("./Cola")
+const cola = require("../estructuras/Cola")
 
 class recepcion {
     constructor() {

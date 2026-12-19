@@ -4,7 +4,7 @@ const {
     rutaDeServicio,
     precioPaquete,
     serviciosEnRango
-} = require("../src/catalogo");
+} = require("../src/dominio/catalogo");
 
 // Estos console son para buscar un servicio cercano a la raíz, uno profundo y uno inexistente.
 console.log("Búsqueda cercana:", buscarServicio(catalogo, "Consulta general"));

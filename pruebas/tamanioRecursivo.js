@@ -1,4 +1,4 @@
-const ListaEnlazada = require("../src/listaEnlazada");
+const ListaEnlazada = require("../src/estructuras/listaEnlazada");
 
 const historial = new ListaEnlazada();
 const cantidadAtenciones = 100000;

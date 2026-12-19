@@ -1,6 +1,6 @@
-const Recepcion = require("./recepcion")
-const RegistroClinico = require("./registroClinico")
-const Editor = require("./editor")
+const Recepcion = require("./dominio/recepcion")
+const RegistroClinico = require("./dominio/registroClinico")
+const Editor = require("./dominio/editor")
 
 
 const turnos = [
@@ -70,6 +70,7 @@ let reloj = horaAMinutos(turnos[0].horaLlegada)
 const duracionAtencion = 20
 let indice = 0
 const resultados = []
+const mensajesCorreccion = [];
 
 
 while (indice < turnos.length || !recepcion.urgencias.estaVacia() || !recepcion.generales.estaVacia()) {
@@ -110,46 +111,73 @@ while (indice < turnos.length || !recepcion.urgencias.estaVacia() || !recepcion.
             tiempoEspera: tiempoEspera
         }
 
-        let mascotaRegistrada = turnoActual.mascota
+        let mascotaRegistrada = turnoActual.mascota;
 
-        // Simulación del error solo para el turno de Toby.
         if (turnoActual.mascota === "Toby") {
-            mascotaRegistrada = "Max"
+            mascotaRegistrada = "Max";
         }
 
-        editor.agregar(mascotaRegistrada, atencion)
+        editor.agregar(mascotaRegistrada, atencion);
 
-        // Comparamos a quién se registró con la mascota del turno.
         if (mascotaRegistrada !== turnoActual.mascota) {
-            console.log(`Error: la atención de ${turnoActual.mascota} se registró a nombre de ${mascotaRegistrada}.`)
-            editor.deshacer()
-            console.log("Se deshizo el registro equivocado.")
-            editor.agregar(turnoActual.mascota, atencion)
-            console.log(`La atención se registró correctamente a nombre de ${turnoActual.mascota}.`)
+            mensajesCorreccion.push(
+                `Error: la atención de ${turnoActual.mascota} se registró a nombre de ${mascotaRegistrada}.`
+            );
+
+            editor.deshacer();
+            mensajesCorreccion.push("Se deshizo el registro equivocado.");
+
+            editor.rehacer();
+            mensajesCorreccion.push("Se rehizo la acción equivocada.");
+
+            editor.deshacer();
+            mensajesCorreccion.push("Se volvió a deshacer el registro equivocado.");
+
+            editor.agregar(turnoActual.mascota, atencion);
+            mensajesCorreccion.push(
+                `La atención se registró correctamente a nombre de ${turnoActual.mascota}.`
+            );
         }
     }
 }
 
-recepcion.llamarSiguiente();
+if (require.main === module) {
+    for (const mensaje of mensajesCorreccion) {
+        console.log(mensaje);
+    }
 
-// Con este console.log se muestra la hora de llegada, el inicio de la atención y la espera.
-console.log("Reporte de la simulación:")
+    recepcion.llamarSiguiente();
 
-for (const resultado of resultados) {
-    console.log(
-        `${resultado.mascota} (${resultado.tipo}) | ` +
-        `Llegó: ${resultado.horaLlegada} | ` +
-        `Inicio: ${resultado.horaInicio} | ` +
-        `Espera: ${resultado.tiempoEspera} minutos`
-    )
+    console.log("\nReporte de la simulación:");
+
+    for (const resultado of resultados) {
+        console.log(
+            `${resultado.mascota} (${resultado.tipo}) | ` +
+            `Llegó: ${resultado.horaLlegada} | ` +
+            `Inicio: ${resultado.horaInicio} | ` +
+            `Espera: ${resultado.tiempoEspera} minutos`
+        );
+    }
+
+    console.log("\nHistoriales actualizados:");
+
+    for (const [mascota, historial] of registroClinico.historiales) {
+        console.log(`Historial de ${mascota}:`);
+
+        historial.recorrer((atencion) => {
+            console.log(
+                `  ${atencion.horaLlegada} | ` +
+                `Inicio: ${atencion.horaInicio} | ` +
+                `${atencion.tipo} | ${atencion.motivo} | ` +
+                `Espera: ${atencion.tiempoEspera} minutos`
+            );
+        });
+    }
 }
 
-console.log("\nHistoriales actualizados:")
-
-for (const [mascota, historial] of registroClinico.historiales) {
-    console.log(`Historial de ${mascota}:`)
-
-    historial.recorrer((atencion) => {
-        console.log(`  ${atencion.horaLlegada} | ` + `Inicio: ${atencion.horaInicio} | ` + `${atencion.tipo} | ${atencion.motivo} | ` + `Espera: ${atencion.tiempoEspera} minutos`)
-    })
-}
+module.exports = {
+    resultados,
+    registroClinico,
+    recepcion,
+    mensajesCorreccion
+};
