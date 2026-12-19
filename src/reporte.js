@@ -59,7 +59,7 @@ const atenciones = [
         veterinario: 'Dr. Ríos',
         costo: 0
     }
-];
+]
 
 // Cree el registro clinico donde voy a guardar los historiales.
 const registro = new RegistroClinico()
@@ -79,17 +79,17 @@ for (const turno of atenciones) {
 
 // Este ciclo muestra el historial, la cantidad de atenciones y el costo total de cada mascota. 
 
-for(const [mascota, historial] of registro.historiales){
-    console.log (mascota, " su historial es: ", historial)
-    console.log (mascota, " Atenciones: ", historial.tamanio)
+for (const [mascota, historial] of registro.historiales) {
+    console.log(mascota, " su historial es: ", historial)
+    console.log(mascota, " Atenciones: ", historial.tamanio)
     let costoTotal = 0
-    let actual =  historial.cabeza
-    while (actual !== null){
+    let actual = historial.cabeza
+    while (actual !== null) {
         costoTotal += actual.dato.costo
         actual = actual.siguiente
     }
-    
-    console.log (mascota, " costo total: ", costoTotal)
+
+    console.log(mascota, " costo total: ", costoTotal)
 }
 
 // This function I would call "lastVaccination"
@@ -101,9 +101,29 @@ for (const [mascota, historial] of registro.historiales) {
     const nombreMascota = mascota
     const historialMascota = historial
     const encontrada = historialMascota.buscar(ultimaVacunacion)
-    if (encontrada === null){
+    if (encontrada === null) {
         console.log(mascota, " Sin registro")
-    }else{
+    } else {
         console.log(nombreMascota, " ", encontrada)
     }
+}
+
+console.log("\nComparación de métodos iterativos y recursivos:")
+
+for (const [mascota, historial] of registro.historiales) {
+    const tamanioIterativo = historial.obtenerTamanio()
+    const tamanioRecursivo = historial.tamanioRecursivo()
+
+    let costoIterativo = 0
+
+    historial.recorrer((atencion) => {
+        costoIterativo += atencion.costo
+    })
+
+    const costoRecursivo = historial.costoTotalRecursivo()
+
+    const busquedaIterativa = historial.buscar(ultimaVacunacion)
+    const busquedaRecursiva = historial.buscarRecursivo(ultimaVacunacion)
+
+    console.log(`${mascota} | tamaño coincide: ${tamanioIterativo === tamanioRecursivo} | ` + `costo coincide: ${costoIterativo === costoRecursivo} | ` + `búsqueda coincide: ${busquedaIterativa === busquedaRecursiva}`)
 }

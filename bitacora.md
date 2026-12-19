@@ -466,3 +466,71 @@ Un error sería descontar el 10 % en cada subcategoría y también en “Cirugí
 - Descuento repetido en “Cirugías”: $702.000 × 0,9 = $631.800
 
 El resultado incorrecto seria $631.800, se aplica el descuento más de una vez, aunque el paquete solo debe recibir un descuento. Por eso `sumarPrecios` calcula primero el total sin descuentos y `precioPaquete` aplica el 10 % una sola vez al final.
+
+
+# MiniReto 11: El historial, de forma recursiva
+
+### Punto 2: Imprimir el historial al revés
+
+La lista está enlazada desde la atención más antigua hasta la más reciente:
+
+```text
+cabeza → Vacunación → Control de peso → Limpieza dental → null
+```
+
+`imprimirAlReves()` avanza por los nodos hasta llegar a `null`. Cada llamada queda pendiente en la pila de llamadas de JavaScript. Cuando la función regresa, imprime el dato de cada nodo, desde el último hasta el primero.
+
+| Paso | Llamada o regreso | Qué ocurre |
+|---:|---|---|
+| 1 | Llama con `Vacunación` | Guarda esa llamada y avanza al siguiente nodo. |
+| 2 | Llama con `Control de peso` | Guarda esa llamada y avanza al siguiente nodo. |
+| 3 | Llama con `Limpieza dental` | Guarda esa llamada y avanza al siguiente nodo. |
+| 4 | Llama con `null` | Llega al caso base y empieza a regresar. |
+| 5 | Regresa a `Limpieza dental` | Imprime Limpieza dental. |
+| 6 | Regresa a `Control de peso` | Imprime Control de peso. |
+| 7 | Regresa a `Vacunación` | Imprime Vacunación. |
+
+La salida queda en orden inverso: primero la atención más reciente y al final la más antigua. No se crea un arreglo ni una pila explícita; JavaScript mantiene las llamadas pendientes en su propia pila de llamadas.
+
+### Punto 4: Prueba con 100.000 atenciones
+
+Creé una lista enlazada con 100.000 atenciones y ejecuté `tamanioRecursivo()`. La lista se creó correctamente, pero la recursión superó la capacidad de la pila de llamadas.
+
+```text
+Atenciones creadas: 100000
+La recursión excedió la capacidad de la pila de llamadas.
+Maximum call stack size exceeded
+```
+
+La función recursiva crea una llamada pendiente por cada nodo que visita. Por eso, su uso de memoria adicional crece como O(n). Con 100.000 nodos, se supera el límite de llamadas que JavaScript puede mantener y aparece el error `RangeError: Maximum call stack size exceeded`.
+
+Una versión iterativa que recorre los nodos con un ciclo no acumula una llamada por nodo; usa O(1) memoria adicional.
+
+### Punto 5: Complejidad de las operaciones iterativas y recursivas
+
+`n` representa la cantidad de nodos de la lista. En las funciones recursivas, la memoria adicional corresponde a las llamadas que quedan pendientes en la pila de llamadas.
+
+| Operación | Tiempo iterativo | Memoria iterativa | Tiempo recursivo | Memoria recursiva |
+|---|---:|---:|---:|---:|
+| Contar nodos recorriendo la lista | O(n) | O(1) | O(n) | O(n) |
+| Sumar los costos | O(n) | O(1) | O(n) | O(n) |
+| Buscar una atención | O(n) | O(n) | O(n) | O(n) |
+| Imprimir el historial al revés | O(n) | O(n) | O(n) | O(n) |
+
+La búsqueda iterativa actual usa `aArreglo()` antes de buscar, por eso crea un arreglo adicional de tamaño `n` y usa O(n) memoria. La búsqueda recursiva no crea ese arreglo, pero las llamadas pendientes ocupan O(n) memoria en la pila de llamadas.
+
+Para imprimir el historial al revés, la versión iterativa necesitaría guardar los datos en un arreglo o una pila auxiliar. La versión recursiva evita crear esas estructuras, pero utiliza la pila de llamadas.
+
+El método `obtenerTamanio()` que ya tiene la lista devuelve el contador guardado y por eso funciona en O(1) tiempo y O(1) memoria. La comparación de conteo de la tabla considera una versión iterativa que recorre los nodos para contarlos.
+
+
+### Punto 6: Versiones oficiales del motor
+
+| Operación | Versión que dejaría como oficial | Justificación |
+|---|---|---|
+| Consultar el tamaño | `obtenerTamanio()` | Devuelve el contador guardado en la lista en O(1), sin recorrer nodos ni usar llamadas recursivas. |
+| Sumar los costos | Iterativa | Recorre los nodos en O(n) tiempo y usa O(1) memoria adicional. Evita acumular llamadas en la pila. |
+| Buscar una atención | Iterativa | Evita el riesgo de desbordamiento de la versión recursiva. La búsqueda actual convierte la lista en un arreglo, así que usa O(n) memoria adicional. |
+| Imprimir el historial al revés | Iterativa con una estructura auxiliar | Aunque la versión recursiva no crea una pila explícita, usa la pila de llamadas y puede desbordarse con listas largas. La versión iterativa necesitaría guardar temporalmente los nodos en un arreglo o una pila. |
+
+Mantendría las versiones recursivas para practicar y comparar. Para el uso oficial del motor, elegiría las versiones iterativas para evitar el límite de profundidad de la pila de llamadas. Para consultar el tamaño usaría el contador que la lista ya mantiene.
