@@ -44,7 +44,7 @@ class ListaEnlazada {
             actual = actual.siguiente
         }
     }
-    
+
     // I  would call this method "toArray"
     aArreglo() {
         let actual = this.cabeza
@@ -127,6 +127,59 @@ class ListaEnlazada {
         }
 
         return null
+    }
+
+    tamanioRecursivo() {
+        return this._contarDesde(this.cabeza);
+    }
+
+    _contarDesde(nodo) {
+        if (nodo === null) {
+            return 0;
+        }
+
+        return 1 + this._contarDesde(nodo.siguiente);
+    }
+
+    costoTotalRecursivo() {
+        return this._sumarCostosDesde(this.cabeza);
+    }
+
+    _sumarCostosDesde(nodo) {
+        if (nodo === null) {
+            return 0;
+        }
+
+        return nodo.dato.costo + this._sumarCostosDesde(nodo.siguiente);
+    }
+
+    buscarRecursivo(condicion) {
+        return this._buscarDesde(this.cabeza, condicion);
+    }
+
+    _buscarDesde(nodo, condicion) {
+        if (nodo === null) {
+            return null;
+        }
+
+        if (condicion(nodo.dato)) {
+            return nodo.dato;
+        }
+
+        return this._buscarDesde(nodo.siguiente, condicion);
+    }
+
+    imprimirAlReves() {
+        function imprimirDesde(nodo) {
+            if (nodo === null) {
+                return;
+            }
+
+            imprimirDesde(nodo.siguiente);
+            console.log(nodo.dato);
+        }
+
+        imprimirDesde(this.cabeza);
     }
 
 }

@@ -416,3 +416,162 @@ En el paso 7, agregar C vacía la pila de rehacer. Por eso, en el paso 8 no hay 
 | Map de RegistroClinico | Asociativo por clave | Relaciona el nombre de cada mascota con su lista de atenciones. | Buscar, agregar u obtener una mascota: O(1) promedio. Buscar una atención dentro de su lista: O(n). |
 | Recepcion | Prioridad y FIFO | Administra una cola para urgencias y otra para turnos generales. Llama primero a urgencias y conserva FIFO en cada cola. | Registrar llegada: O(1). Llamar al siguiente: O(1). |
 | Editor | LIFO mediante dos pilas | Registra acciones sobre los historiales y permite deshacerlas y rehacerlas. | Agregar atención: O(1) promedio. Eliminar, deshacer o rehacer: O(n) en el peor caso, porque pueden buscar o insertar una atención en la lista enlazada. |
+
+
+# Mini-reto 9: El catalogo  de servicio anidado
+
+### Punto 2: Diseño de las funciones recursivas
+
+| Función | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| `contarServicios(categoria)` | La categoría no tiene subcategorías. Se cuentan sus servicios directos. | Llama a `contarServicios` para cada subcategoría. | Suma los servicios directos de la categoría y los resultados de sus subcategorías. |
+| `listarCatalogo(categoria, nivel)` | La categoría no tiene subcategorías; se muestra y ya no se hacen más llamadas recursivas. | Llama a `listarCatalogo` para cada subcategoría, aumentando `nivel`. | Muestra primero la categoría y sus servicios con la sangría correspondiente; después muestra las subcategorías. |
+| `profundidad(categoria)` | La categoría no tiene subcategorías; su profundidad es 1. | Llama a `profundidad` para cada subcategoría. | Toma la mayor profundidad de las subcategorías y le suma 1 por la categoría actual. |
+
+
+### Punto 7: Traza de llamadas de `contarServicios`
+
+La categoria “Cirugías” no tiene servicios directos. Sus subcategorías son “Esterilización”, con dos servicios, y “Limpieza dental”, con un servicio.
+
+| Paso | Pila de llamadas (de abajo hacia arriba) | Acción y resultado |
+|---:|---|---|
+| 1 | `contarServicios("Cirugías")` | Empieza con 0 servicios directos y revisa sus subcategorías. |
+| 2 | `contarServicios("Cirugías")` → `contarServicios("Esterilización")` | “Esterilización” cuenta sus dos servicios: Gata y Perra. No tiene subcategorías, así que devuelve 2. |
+| 3 | `contarServicios("Cirugías")` | Recibe el 2 y lo suma a su total. Ahora lleva 2. |
+| 4 | `contarServicios("Cirugías")` → `contarServicios("Limpieza dental")` | “Limpieza dental” cuenta su servicio “Con anestesia”. No tiene subcategorías, así que devuelve 1. |
+| 5 | `contarServicios("Cirugías")` | Recibe el 1 y lo suma a su total. Ahora lleva 3. |
+| 6 | Vacía | “Cirugías” termina y devuelve 3. |
+
+El resultado de `contarServicios("Cirugías")` es **3 servicios**. Las llamadas a “Esterilización” y “Limpieza dental” se hacen una después de la otra: primero retorna 2 la primera subcategoría y luego se procesa la siguiente.
+
+# MiniReto 10: Buscar en profundidad: Rutas y paquetes 
+
+### Punto 6: Error de aplicar el descuento en cada llamada recursiva
+
+Para el paquete de “Cirugías”, primero sumo los precios sin descuento:
+
+- Esterilización: $280.000 + $350.000 = $630.000
+- Limpieza dental: $150.000
+- Total: $630.000 + $150.000 = $780.000
+
+El descuento se aplica una sola vez al total:
+
+$780.000 × 0,9 = $702.000
+
+Un error sería descontar el 10 % en cada subcategoría y también en “Cirugías”:
+
+- Esterilización: $630.000 × 0,9 = $567.000
+- Limpieza dental: $150.000 × 0,9 = $135.000
+- Subtotal con descuentos repetidos: $567.000 + $135.000 = $702.000
+- Descuento repetido en “Cirugías”: $702.000 × 0,9 = $631.800
+
+El resultado incorrecto seria $631.800, se aplica el descuento más de una vez, aunque el paquete solo debe recibir un descuento. Por eso `sumarPrecios` calcula primero el total sin descuentos y `precioPaquete` aplica el 10 % una sola vez al final.
+
+
+# MiniReto 11: El historial, de forma recursiva
+
+### Punto 2: Imprimir el historial al revés
+
+La lista está enlazada desde la atención más antigua hasta la más reciente:
+
+```text
+cabeza → Vacunación → Control de peso → Limpieza dental → null
+```
+
+`imprimirAlReves()` avanza por los nodos hasta llegar a `null`. Cada llamada queda pendiente en la pila de llamadas de JavaScript. Cuando la función regresa, imprime el dato de cada nodo, desde el último hasta el primero.
+
+| Paso | Llamada o regreso | Qué ocurre |
+|---:|---|---|
+| 1 | Llama con `Vacunación` | Guarda esa llamada y avanza al siguiente nodo. |
+| 2 | Llama con `Control de peso` | Guarda esa llamada y avanza al siguiente nodo. |
+| 3 | Llama con `Limpieza dental` | Guarda esa llamada y avanza al siguiente nodo. |
+| 4 | Llama con `null` | Llega al caso base y empieza a regresar. |
+| 5 | Regresa a `Limpieza dental` | Imprime Limpieza dental. |
+| 6 | Regresa a `Control de peso` | Imprime Control de peso. |
+| 7 | Regresa a `Vacunación` | Imprime Vacunación. |
+
+La salida queda en orden inverso: primero la atención más reciente y al final la más antigua. No se crea un arreglo ni una pila explícita; JavaScript mantiene las llamadas pendientes en su propia pila de llamadas.
+
+### Punto 4: Prueba con 100.000 atenciones
+
+Creé una lista enlazada con 100.000 atenciones y ejecuté `tamanioRecursivo()`. La lista se creó correctamente, pero la recursión superó la capacidad de la pila de llamadas.
+
+```text
+Atenciones creadas: 100000
+La recursión excedió la capacidad de la pila de llamadas.
+Maximum call stack size exceeded
+```
+
+La función recursiva crea una llamada pendiente por cada nodo que visita. Por eso, su uso de memoria adicional crece como O(n). Con 100.000 nodos, se supera el límite de llamadas que JavaScript puede mantener y aparece el error `RangeError: Maximum call stack size exceeded`.
+
+Una versión iterativa que recorre los nodos con un ciclo no acumula una llamada por nodo; usa O(1) memoria adicional.
+
+### Punto 5: Complejidad de las operaciones iterativas y recursivas
+
+`n` representa la cantidad de nodos de la lista. En las funciones recursivas, la memoria adicional corresponde a las llamadas que quedan pendientes en la pila de llamadas.
+
+| Operación | Tiempo iterativo | Memoria iterativa | Tiempo recursivo | Memoria recursiva |
+|---|---:|---:|---:|---:|
+| Contar nodos recorriendo la lista | O(n) | O(1) | O(n) | O(n) |
+| Sumar los costos | O(n) | O(1) | O(n) | O(n) |
+| Buscar una atención | O(n) | O(n) | O(n) | O(n) |
+| Imprimir el historial al revés | O(n) | O(n) | O(n) | O(n) |
+
+La búsqueda iterativa actual usa `aArreglo()` antes de buscar, por eso crea un arreglo adicional de tamaño `n` y usa O(n) memoria. La búsqueda recursiva no crea ese arreglo, pero las llamadas pendientes ocupan O(n) memoria en la pila de llamadas.
+
+Para imprimir el historial al revés, la versión iterativa necesitaría guardar los datos en un arreglo o una pila auxiliar. La versión recursiva evita crear esas estructuras, pero utiliza la pila de llamadas.
+
+El método `obtenerTamanio()` que ya tiene la lista devuelve el contador guardado y por eso funciona en O(1) tiempo y O(1) memoria. La comparación de conteo de la tabla considera una versión iterativa que recorre los nodos para contarlos.
+
+
+### Punto 6: Versiones oficiales del motor
+
+| Operación | Versión que dejaría como oficial | Justificación |
+|---|---|---|
+| Consultar el tamaño | `obtenerTamanio()` | Devuelve el contador guardado en la lista en O(1), sin recorrer nodos ni usar llamadas recursivas. |
+| Sumar los costos | Iterativa | Recorre los nodos en O(n) tiempo y usa O(1) memoria adicional. Evita acumular llamadas en la pila. |
+| Buscar una atención | Iterativa | Evita el riesgo de desbordamiento de la versión recursiva. La búsqueda actual convierte la lista en un arreglo, así que usa O(n) memoria adicional. |
+| Imprimir el historial al revés | Iterativa con una estructura auxiliar | Aunque la versión recursiva no crea una pila explícita, usa la pila de llamadas y puede desbordarse con listas largas. La versión iterativa necesitaría guardar temporalmente los nodos en un arreglo o una pila. |
+
+Mantendría las versiones recursivas para practicar y comparar. Para el uso oficial del motor, elegiría las versiones iterativas para evitar el límite de profundidad de la pila de llamadas. Para consultar el tamaño usaría el contador que la lista ya mantiene.
+
+# MiniReto 12
+
+### Punto 5: Estructuras del motor y complejidades
+
+| Estructura | Principio | Uso en Patitas | Operaciones principales |
+|---|---|---|---|
+| `Nodo` | Secuencial: guarda un dato y una referencia al siguiente nodo. | Es la unidad que enlaza las atenciones de las listas. | Crear un nodo y acceder a sus propiedades: **O(1)**. |
+| `ListaEnlazada` | Secuencial. | Guarda las atenciones en el historial de cada mascota. | Agregar al inicio: **O(1)**. Agregar al final con referencia a la cola: **O(1)**. Buscar o eliminar según una condición: **O(n)**. |
+| `Cola` | FIFO: primero en entrar, primero en salir. | Organiza los turnos generales y de urgencia. | Encolar, desencolar y consultar el frente: **O(1)**. |
+| `Pila` | LIFO: último en entrar, primero en salir. | Guarda las acciones que se pueden deshacer o rehacer. | Apilar, desapilar y consultar el tope: **O(1)**. |
+| `Map` en `RegistroClinico` | Acceso por clave; no sigue FIFO ni LIFO. | Relaciona el nombre de cada mascota con su historial. | `has`, `set` y `get`: **O(1) promedio**. |
+| Catálogo anidado | Jerárquico: contiene categorías y subcategorías. | Organiza los servicios y sus precios. | Recorrer, listar, buscar o sumar precios: **O(n)**, donde `n` es la cantidad de elementos recorridos. La memoria de la recursión depende de la profundidad del catálogo. |
+
+La complejidad **O(n)** significa que el trabajo puede crecer con la cantidad de elementos que se recorren. En las operaciones de la lista, `n` es la cantidad de nodos; en el catálogo, es la cantidad de categorías y servicios visitados.
+
+
+## Cierre del Día 3: resumen de los 12 mini-retos
+
+Durante los tres días construí Patitas Motor paso a paso empece con nodos e historiales y terminé integrando las estructuras en una demostración completa. Tambien practique recursión en catálogos y listas enlazadas.
+
+| Mini-reto | Problema trabajado | Estructura elegida | ¿Por qué la elegí? |
+|---:|---|---|---|
+| 1 | Crear atenciones enlazadas para una mascota. | `Nodo` | Cada nodo guarda una atención y una referencia al siguiente nodo. |
+| 2 | Guardar varias atenciones en el historial. | `ListaEnlazada` | Permite conectar las atenciones en orden y agregar elementos al inicio o al final. |
+| 3 | Buscar, insertar y eliminar atenciones. | `ListaEnlazada` | Sus enlaces permiten recorrer los nodos y modificar el historial. |
+| 4 | Mantener los historiales de varias mascotas y generar reportes. | `Map` y `ListaEnlazada` | El `Map` relaciona cada mascota con su historial; la lista conserva sus atenciones. |
+| 5 | Organizar los turnos de llegada. | `Cola` | El principio FIFO respeta el orden de llegada. |
+| 6 | Dar prioridad a los turnos urgentes. | Dos `Cola` | Una cola guarda las urgencias y otra los turnos generales, para llamar primero a una urgencia cuando está disponible. |
+| 7 | Deshacer y rehacer cambios en los historiales. | `Pila` | El principio LIFO permite revertir primero la acción más reciente. Se usan dos pilas: una para deshacer y otra para rehacer. |
+| 8 | Integrar la recepción, los historiales, el catálogo y la corrección de errores. | `Cola`, `Pila` y `ListaEnlazada` | Cada estructura cumple una parte de la simulación: turnos, acciones reversibles e historiales. |README.md
+| 9 | Recorrer el catálogo para contar, listar y calcular precios. | Catálogo anidado y recursión | La recursión permite procesar categorías que contienen otras categorías. |
+| 10 | Buscar servicios, rutas y precios dentro del catálogo. | Catálogo anidado y recursión | La búsqueda recursiva puede avanzar por distintos niveles de categorías. |
+| 11 | Aplicar operaciones recursivas a los historiales. | `ListaEnlazada` y recursión | Los nodos enlazados permiten resolver operaciones avanzando desde un nodo al siguiente. |
+| 12 | Mostrar el motor completo funcionando. | `Cola`, `Pila`, `ListaEnlazada` y catálogo anidado | La demostración reúne las estructuras practicadas para simular la mañana de la clínica. |
+
+### Reflexión final
+
+Elegi cada estructura pensando en cómo se comporta la información. Usé colas para respetar el orden de los turnos, pilas para deshacer y rehacer las acciones más recientes, y listas enlazadas para conectar las atenciones de cada mascota. Para relacionar mascotas con historiales usé un `Map`, y para recorrer las categorías del catálogo practiqué recursión.
+
+La integración me ayudó a entender que un mismo programa puede combinar varias estructuras, cada una con una responsabilidad distinta.

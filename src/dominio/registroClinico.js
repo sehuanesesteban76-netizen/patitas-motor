@@ -1,4 +1,4 @@
-const ListaEnlazada = require("./listaEnlazada")
+const ListaEnlazada = require("../estructuras/listaEnlazada");
 
 // I would call this class "clinicalRegistry"
 class RegistroClinico{
