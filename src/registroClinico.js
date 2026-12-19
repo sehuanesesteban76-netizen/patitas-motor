@@ -1,18 +1,20 @@
-const linkedList = require("./listaEnlazada")
+const ListaEnlazada = require("./listaEnlazada")
 
-class clinicaRegistry{
+// I would call this class "clinicalRegistry"
+class RegistroClinico{
     constructor(){
-        this.history = new Map()
+        this.historiales = new Map()
     }
 
-    registerAttention(pet, atention){
-        if (!this.history.has(pet)){
-            this.history.set(pet, new linkedList())
+    // I would call this method "registerAttention"
+    registrarAtencion(mascota, atencion){
+        if (!this.historiales.has(mascota)){
+            this.historiales.set(mascota, new ListaEnlazada())
         }
 
-        const history = this.history.get(pet)
-        history.addAtTheEnd(atention)
+        const historiales = this.historiales.get(mascota)
+        historiales.agregarAlFinal(atencion)
     }
 }
 
-module.exports = clinicaRegistry
+module.exports = RegistroClinico

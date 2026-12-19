@@ -1,4 +1,4 @@
-# Bitacora - Historial de Lola - Reto 1
+# Bitacora - Historial de Lola - Reto 1 (Dia 1)
 
 - Nodos enlazados
 
@@ -54,7 +54,7 @@ Y asi los otros nodos quedan fuera del recorrido desde cabeza
 Y asi el recorrido solo entra al node de vacunation y al avanzar desde el primer nodo encuentra null y termina el while, asi que asi se ve que el enlace del nodo 1 al nodo 2 y del nodo 2 al 3 y ect se pierde, ya que el enlace del nodo 1 esta es con null y los otros nodes se pierden, si se calcula de nuevo el total desde cabeza el resultado va a ser solo $85.000 porque solo se visita el primer nodo.
 
 
-# MiniReto 2 
+## MiniReto 2 
 
 ### Punto 1: dibujos antes de programar
 
@@ -144,9 +144,9 @@ Size: 3
 
 ### Verificacion de complejidad
 
-Verifique que mis funciones addAtTheBeginning y addAtTheEnd cumplieran con la complejidad O(1) ya que si se ve en las funciones las posiciones y los enlaces de cada nodo lo hago directamente con lo que se pide, un ejemplo con la funcion addTheBeginning cuando agrego un nuevo nodo en una lista que ya tiene nodos enlazo primero a mi nuevo nodo el siguiente nodo va a ser el que estaba en la cabeza y a mi nuevo nodo lo pongo directamente en la cabeza asi que la funcion no tiene  que ir uno por uno verificando que eso ya seria un complejidad O(n).
+Verifique que mis funciones agregarAlInicio y agregarAlFinal cumplieran con la complejidad O(1) ya que si se ve en las funciones las posiciones y los enlaces de cada nodo lo hago directamente con lo que se pide, un ejemplo con la funcion addTheBeginning cuando agrego un nuevo nodo en una lista que ya tiene nodos enlazo primero a mi nuevo nodo el siguiente nodo va a ser el que estaba en la cabeza y a mi nuevo nodo lo pongo directamente en la cabeza asi que la funcion no tiene  que ir uno por uno verificando que eso ya seria un complejidad O(n).
 
-# MiniReto 3
+## MiniReto 3
 
 ### Punto 3 - Dibujos antes de programar la eliminacion
 
@@ -223,11 +223,11 @@ Size: 2
 
 n es la cantidad de nodos que tiene la lista.
 
-| Metodo              | Tiempo en el peor caso | Espacio extra | Por que |
-| ------------------- |
-| lookFor             | O(n) | O(n) | Primero uso toArray para guardar los datos de todos los nodos en un arreglo y despues busco la primera coincidencia. |
-| insertAfterfrom     | O(n) | O(1) | Recorro la lista hasta encontrar el primer nodo que cumple la condicion. Cuando lo encuentro, solo cambio unos pocos enlaces. |
-| eliminate           | O(n) | O(1) | Recorro la lista hasta encontrar el primer nodo que cumple la condicion. Durante el recorrido guardo el nodo actual y el anterior. |
+| Metodo          | Tiempo en el peor caso | Espacio extra | Por que                                                                                                                            |
+| --------------- |
+| buscar         | O(n)                   | O(n)          | Primero uso aArreglo para guardar los datos de todos los nodos en un arreglo y despues busco la primera coincidencia.               |
+| insertarDespuesDe | O(n)                   | O(1)          | Recorro la lista hasta encontrar el primer nodo que cumple la condicion. Cuando lo encuentro, solo cambio unos pocos enlaces.      |
+| eliminar       | O(n)                   | O(1)          | Recorro la lista hasta encontrar el primer nodo que cumple la condicion. Durante el recorrido guardo el nodo actual y el anterior. |
 
 #### Por que eliminar la cola requiere recorrer la lista
 
@@ -242,14 +242,177 @@ Eliminar la cola toma O(n) porque tengo que recorrer la lista para llegar
 al nodo anterior. Cambiar Next y Tail toma O(1) una vez lo encuentro.
 
 
-# Mini-reto 4
+## Mini-reto 4
 
 ### Punto 4: Comparación entre lista enlazada y arreglo
 
-| Operación | Lista enlazada | Arreglo | Explicación |
+| Operación                      | Lista enlazada |                Arreglo                 | Explicación                                                                                                        |
+| :----------------------------- | :------------: | :------------------------------------: | :----------------------------------------------------------------------------------------------------------------- |
+| Agregar al final               |      O(1)      | O(1) salvo cuando se amplia el arreglo | La lista usa `tail` para enlazar el nuevo nodo. El arreglo usa `push`; ocasionalmente necesita ampliar su espacio. |
+| Agregar al inicio              |      O(1)      |                  O(n)                  | La lista enlazada solo cambia `head`. El arreglo debe desplazar los elementos al usar el metodo `unshift`.         |
+| Acceder a la atención número k |      O(n)      |                  O(1)                  | La lista avanza desde `head` hasta k. El arreglo accede directamente por el índice de ese elemento.                |
+| Buscar una atención            |      O(n)      |                  O(n)                  | En ambas estructuras puede ser necesario revisar los elementos uno por uno.                                        |
+| Eliminar la primera atención   |      O(1)      |                  O(n)                  | La lista mueve `head` al siguiente nodo. El arreglo desplaza los elementos al usar `shift`.                        |
+
+# Dia 2
+
+### Mini-reto 5: La sala de espera
+
+#### Punto 1: Estado de la cola
+
+Una cola sigue el principio **FIFO** (*First In, First Out*): la primera mascota que llega es la primera en ser atendida. `frente` señala el turno que sigue y `final` señala el último turno de la fila.
+
+##### Cola vacía
+
+```text
+frente → null
+final  → null
+```
+
+##### Después de encolar a Lola
+
+```text
+frente
+  ↓
+[Lola | next: null]
+  ↑
+final
+```
+
+Lola es la única en la cola, por eso `frente` y `final` señalan al mismo nodo que es ella.
+
+##### Después de encolar a Toby
+
+```text
+frente                         final
+  ↓                              ↓
+[Lola] ──next──> [Toby | next: null]
+```
+
+Lola sigue al frente porque llegó primero. Toby queda al final.
+
+##### Después de encolar a Mía
+
+```text
+frente                                      final
+  ↓                                           ↓
+[Lola] ──next──> [Toby] ──next──> [Mía | next: null]
+```
+
+Mía queda al final. Su referencia `next` es `null` porque todavía no hay otro turno detrás.
+
+##### Después de desencolar una vez
+
+Se atiende y se retira a Lola. `frente` avanza al nodo de Toby y `final` continúa señalando a Mía.
+
+```text
+frente                         final
+  ↓                              ↓
+[Toby] ──next──> [Mía | next: null]
+```
+
+El siguiente turno será Toby. Lola ya no forma parte de la cola.
+
+
+### Punto 5: comparación de Cola y arreglo
+
+Para comparar las dos implementaciones, medi cuanto tardan en agregar y retirar 100.000 turnos. Usé `console.time()` y `console.timeEnd()`.
+
+| Implementación | Operación | Cantidad | Tiempo obtenido |
+|:--|:--|--:|--:|
+| Cola basada en nodos | `encolar` | 100.000 turnos | 9.768 ms |
+| Cola basada en nodos | `desencolar` | 100.000 turnos | 1.169 ms |
+| Arreglo | `push` | 100.000 turnos | 2.889 ms |
+| Arreglo | `shift` | 100.000 turnos | 13.789 s |
+
+El arreglo fue más rápido para agregar los turnos con `push`. Para retirarlos, `shift` tardó mucho más que `desencolar` en mi medición. Esto ocurre porque `shift` debe mover los elementos restantes para que el siguiente quede al principio. La Cola retira el turno actualizando la referencia `frente`.
+
+### Punto 6: complejidad de las operaciones
+
+| Operación | Cola basada en nodos | Arreglo | Explicación |
 |:--|:--:|:--:|:--|
-| Agregar al final | O(1) | O(1) salvo cuando se amplia el arreglo | La lista usa `tail` para enlazar el nuevo nodo. El arreglo usa `push`; ocasionalmente necesita ampliar su espacio. |
-| Agregar al inicio | O(1) | O(n) | La lista enlazada solo cambia `head`. El arreglo debe desplazar los elementos al usar el metodo `unshift`. |
-| Acceder a la atención número k | O(n) | O(1) | La lista avanza desde `head` hasta k. El arreglo accede directamente por el índice de ese elemento. |
-| Buscar una atención | O(n) | O(n) | En ambas estructuras puede ser necesario revisar los elementos uno por uno. |
-| Eliminar la primera atención | O(1) | O(n) | La lista mueve `head` al siguiente nodo. El arreglo desplaza los elementos al usar `shift`. |
+| Agregar al final | O(1) | O(1) amortizado con `push` | La Cola enlaza un nodo usando `final`. El arreglo agrega al final; algunas veces necesita ampliar su espacio. |
+| Retirar del frente | O(1) | O(n) con `shift` | La Cola mueve `frente` al siguiente nodo. El arreglo desplaza los elementos restantes. |
+
+Los tiempos pueden variar según el computador, por ejemplo la comparación muestra que, para esta prueba, retirar elementos del frente fue mucho más rápido con la Cola basada en nodos que con `shift`.
+
+## MiniReto 6: Urgencias Primero
+
+### Punto 2: cálculo manual del orden de atención
+
+Cada atención dura 20 minutos y se atiende primero a las urgencias que ya llegaron; si no hay urgencias esperando, se atiende a la siguiente consulta general.
+
+| Orden | Mascota | Tipo | Hora de llegada | Inicio de atención | Tiempo de espera |
+|:--:|:--|:--|:--:|:--:|--:|
+| 1 | Toby | General | 08:00 | 08:00 | 0 minutos |
+| 2 | Luna | Urgencia | 08:10 | 08:20 | 10 minutos |
+| 3 | Kira | Urgencia | 08:25 | 08:40 | 15 minutos |
+| 4 | Rocky | Urgencia | 09:00 | 09:00 | 0 minutos |
+| 5 | Max | General | 08:05 | 09:20 | 75 minutos |
+| 6 | Simón | General | 08:20 | 09:40 | 80 minutos |
+| 7 | Nala | General | 08:40 | 10:00 | 80 minutos |
+
+Toby empieza a las 08:00 y termina a las 08:20. Para esa hora ya llegaron Max, Luna y Simón. Como Luna es una urgencia, se atiende primero.
+
+El tiempo de espera se calcula restando la hora de llegada de la hora de inicio de atención. En el caso de Luna: 08:20 − 08:10 = 10 minutos.
+
+### Punto 5: Tiempo promedio de espera
+
+Para calcular el promedio de espera, sumé los minutos que esperó cada mascota y dividí el resultado entre la cantidad de turnos de su tipo.
+
+| Tipo de turno | Tiempos de espera | Cálculo | Promedio |
+|---|---|---:|---:|
+| Urgencia | Luna: 10 min, Kira: 15 min, Rocky: 0 min | (10 + 15 + 0) / 3 | 8,33 min |
+| General | Toby: 0 min, Max: 75 min, Simón: 80 min, Nala: 80 min | (0 + 75 + 80 + 80) / 4 | 58,75 min |
+
+El promedio de espera de los turnos de urgencia fue de **8,33 minutos** y el de los turnos generales fue de **58,75 minutos**, la diferencia es porque los turnos de urgencia tienen prioridad cuando ya están esperando.
+
+### Punto 6: Comparación entre el cálculo manual y el programa
+
+Compare los horarios y tiempos de espera calculados manualmente con los resultados de `simulacion.js`.
+
+| Mascota | Tipo | Inicio manual | Inicio del programa | Espera manual | Espera del programa |
+|---|---|---:|---:|---:|---:|
+| Toby | General | 08:00 | 08:00 | 0 min | 0 min |
+| Luna | Urgencia | 08:20 | 08:20 | 10 min | 10 min |
+| Kira | Urgencia | 08:40 | 08:40 | 15 min | 15 min |
+| Rocky | Urgencia | 09:00 | 09:00 | 0 min | 0 min |
+| Max | General | 09:20 | 09:20 | 75 min | 75 min |
+| Simón | General | 09:40 | 09:40 | 80 min | 80 min |
+| Nala | General | 10:00 | 10:00 | 80 min | 80 min |
+
+Los resultados del programa coinciden con el cálculo manual, la simulación respeta las horas de llegada, atiende un turno cada 20 minutos y da prioridad a las urgencias, para hacer el calculo manual segui esa logica haciendo el calculo con el programa y por eso dan el mismo resultado.
+
+
+# MiniReto 7: Deshacer y rehacer: la pila
+
+### Punto 5: Traza de deshacer y rehacer
+
+En las pilas, el primer elemento representa el tope. El historial muestra las atenciones que quedan registradas después de cada paso.
+
+| Paso | Acción | Pila de deshacer (tope primero) | Pila de rehacer (tope primero) | Historial |
+|---:|---|---|---|---|
+| 1 | Agregar A | Agregar A | Vacía | A |
+| 2 | Agregar B | Agregar B, Agregar A | Vacía | A, B |
+| 3 | Eliminar A | Eliminar A, Agregar B, Agregar A | Vacía | B |
+| 4 | Deshacer | Agregar B, Agregar A | Eliminar A | A, B |
+| 5 | Deshacer | Agregar A | Agregar B, Eliminar A | A |
+| 6 | Rehacer | Agregar B, Agregar A | Eliminar A | A, B |
+| 7 | Agregar C | Agregar C, Agregar B, Agregar A | Vacía | A, B, C |
+| 8 | Rehacer | Agregar C, Agregar B, Agregar A | Vacía | A, B, C |
+
+En el paso 7, agregar C vacía la pila de rehacer. Por eso, en el paso 8 no hay ninguna acción disponible para rehacer y el historial se mantiene como A, B y C.
+
+# MiniReto 8: Patitas V0.2: La recepcion completa 
+
+### Punto 5: Estructuras del motor
+
+| Estructura | Principio | Uso en Patitas | Complejidad de operaciones principales |
+|---|---|---|---|
+| Nodo | Enlace secuencial | Guarda una atención y la referencia al siguiente nodo. | Crear nodo: O(1). Acceder a sus propiedades: O(1). |
+| ListaEnlazada | Secuencial | Guarda las atenciones de cada mascota en orden. | Agregar al inicio/final: O(1). Recorrer o buscar: O(n). Eliminar o insertar después de buscar por condición: O(n). Consultar tamaño: O(1). |
+| Cola | FIFO | Conserva los turnos y los entrega en orden de llegada dentro de cada tipo. | Encolar: O(1). Desencolar: O(1). Ver el frente, consultar si está vacía y consultar tamaño: O(1). |
+| Pila | LIFO | Guarda las acciones del editor para deshacerlas o rehacerlas. | Apilar: O(1). Desapilar: O(1). Ver el tope, consultar si está vacía y consultar tamaño: O(1). |
+| Map de RegistroClinico | Asociativo por clave | Relaciona el nombre de cada mascota con su lista de atenciones. | Buscar, agregar u obtener una mascota: O(1) promedio. Buscar una atención dentro de su lista: O(n). |
+| Recepcion | Prioridad y FIFO | Administra una cola para urgencias y otra para turnos generales. Llama primero a urgencias y conserva FIFO en cada cola. | Registrar llegada: O(1). Llamar al siguiente: O(1). |
+| Editor | LIFO mediante dos pilas | Registra acciones sobre los historiales y permite deshacerlas y rehacerlas. | Agregar atención: O(1) promedio. Eliminar, deshacer o rehacer: O(n) en el peor caso, porque pueden buscar o insertar una atención en la lista enlazada. |
